@@ -1,6 +1,6 @@
 # P5 Archive Manager API · User Guide
 
-**v4.6.6 build 102 — pre-release beta.** Talks to the **Archiware P5 REST API v8**
+**v4.6.11 build 109 — pre-release beta.** Talks to the **Archiware P5 REST API v8**
 (no `nsdchat`). It is separately installed from P5 Archive Manager CLI 3.x and has
 different settings, workflow, and behaviour. The API app is the primary development
 focus; both applications can remain installed while it is evaluated.
@@ -301,9 +301,9 @@ each archived file's entry handle and what P5 holds for it — instances, archiv
 and barcodes. It adds a request or two per file, so it is on request (or switch on *Always get
 handles after a check* here or in Settings ▸ Archiving ▸ Extra proof). A handle is shown only when P5 itself confirms it; with a TSV
 inventory folder set in Settings you get the handle P5 minted at archive time. Run it before
-you delete: the deletion receipt includes the handle only if it was fetched first. While it runs, the window shows the time
-elapsed, which counts up, and an estimate of the time left, worked out again from the pace so far,
-so it can rise if P5 slows down. Files only on unreadable tape are looked up too: a handle lists
+you delete: the deletion receipt includes the handle only if it was fetched first. While it runs, a bar shows how far it is, with a
+rounded time left that follows P5's pace; point at it for the exact count and the time elapsed (4.6.11). When it looked at other copies of
+files on unreadable tape, it ends with how many have a copy on a readable tape and how many do not. Files only on unreadable tape are looked up too: a handle lists
 every copy, which is how a readable copy elsewhere frees them.
 
 **When handles are short.** Once a handles run finishes, Check Details ▸ Extra proof — entry handles
@@ -349,10 +349,26 @@ what a check will do. A server that has not chosen follows the older app-wide se
 changes until you pick. Under *Last-resort search* you can switch the slow Restore engine off, or
 choose which of its sources (TSV inventories, P5 Archive Browser's catalogue, imported-volume listing)
 it uses.
-The search also has a **time limit** (default 10 minutes; 0 for none): when it passes, Check stops
-and the files it did not get to are shown as not checked — never as not archived — with a note
-saying so. Stop works at any time. Progress shows elapsed time and, once it has enough to go on,
-an estimate of the time left.
+A file it finds counts only when it has the same path inside the folder, under a folder of the same
+name or, for a renamed folder, where most of the files are; a file that only shares the name is
+listed as not archived with a possible match (4.6.8). Files it did not get to are **Not checked**,
+which is neither archived nor not archived: they are not deleted and not offered for archiving.
+The result names the source (4.6.9): *Found through P5 Archive Browser's catalogue (N), confirmed by
+P5*. In File provenance and the proof report each file has its source, the P5 folder it was found in,
+and the tape the inventory lists with *P5 agrees* or the volume P5 lists instead. P5's is used.
+
+When a volume could not be looked up, an orange box says so (4.6.10). If tapes of some LTO generations
+are set as unreadable, the files on it are not offered for deletion, since it may be one of those.
+**Look Up Again** asks P5 for just those volumes and updates the result without checking the files again.
+
+**A search that is moving is never stopped (4.6.11).** Up to 4.6.10 a time limit ended it, however well it was going. Now
+*Stop if nothing moves for* (Settings ▸ Archiving, 10 minutes by default; 0 for never) ends it only when P5 has not answered and no
+file has been read further for that long. The files it did not get to are shown as not checked — never as not
+archived — with a note saying so. Stop works at any time.
+
+Each counted step has a **progress bar** that only moves forward, and one rounded time left, worked out from the last 45 seconds, with
+*P5 is answering slowly* when it is. Point at the bar for the exact count and the time elapsed. When it is done, the line says what
+was found and how, and the numbers add up to the total.
 
 #### Slow or lost connection — retry and Resume (4.6.2)
 
@@ -475,8 +491,18 @@ receipt.**
 ### Archive (the not-archived)
 - When a check finds not-archived files, an **Archive** button appears right under
   Delete — the same weight, blue instead of red.
-- Clicking it opens a confirmation sheet (mirroring Delete's own): **Load archive
-  plans & clients**, pick a **Plan** + **Client**, then **Archive N Files**.
+- Clicking it opens a confirmation sheet (mirroring Delete's own), which loads the server's plans and clients: check the
+  **Plan** + **Client**, then **Archive N Files**.
+- **The plan and client are remembered, per server (4.6.11).** The pair you used last on this server is filled in.
+  **Set as Default** keeps a pair that is always filled in instead; **Clear Default** goes back to the last used.
+  - A plan that **deletes at the source** is never filled in just because it was used last: pick it yourself, with the same warnings.
+  - It **can be the default** while **Block archive plans that delete at the source** (Settings ▸ Archiving) is off. **Archive then asks
+    first**, naming the plan, the number of files and what P5 deletes; it does not ask when you picked the plan yourself. With the block
+    back on, the default is kept but not filled in, and the sheet says why. Nor is it filled in when the plan has been changed on the
+    server to delete, or to delete more, than when you set it.
+  - A plan whose details could not be read is never filled in, since whether it deletes is then not known.
+  - A plan or client that is no longer on the server is said, and left empty. No other is chosen in its place.
+  - A server is its address and port. The pair is saved once P5 has accepted a job.
 - Submits them to P5 and monitors the job briefly, about half a minute. A job that is still
   running after that is named in the status (4.6.4): writing to tape and post-archive steps such
   as previews take longer, and P5's job monitor shows when it finishes. The automatic re-check
@@ -500,11 +526,22 @@ receipt.**
   the files not in P5. **Archive only these N…** in the orange box (4.6.5) opens the sheet for just
   these files. The Delete path never includes them. After archiving, the automatic
   re-check is the full check, with every mapped storage and historical location.
-- **Filenames with emoji or other characters outside the Unicode Basic Multilingual
-  Plane (4.3.3) can't be archived through P5's REST connection at all** — a confirmed
-  P5 server limitation, not something this app can work around. The confirmation
-  sheet lists any such file and leaves it out of the submission; everything else in
-  the same folder archives normally. Use P5's own desktop client for a flagged file.
+- **Names with a `*` at the end or a backslash archive normally (4.6.6 build 103).** P5's archive
+  request drops a final `*` from each path and reads `\` as an escape character, so a file named
+  `… *` or `back\slash.txt` was looked up under another name and P5 refused the **whole** archive:
+  HTTP 500 "Server Error", no job, and the file named only in P5's own system log
+  (`/usr/local/aw/log/lexxsrv.log`, `could not read "…": no such file or directory`). The app now
+  sends these paths encoded so P5 finds the real file, and they are archived under their real names.
+  A `*` anywhere else in a name was never a problem.
+- **Names with an emoji or other non-BMP character (4.3.3) can't be archived through P5's REST
+  connection** (reported to Archiware 2026-07-29, unresolved). The Archive sheet lists them under
+  **Can't be archived through this app** and archives everything else. **Save List (TXT + CSV)**
+  writes `not-archivable-<folder>-<time>.txt` and `.csv` to the Receipts folder and shows them in
+  Finder; the list is also saved when you click Archive. The CSV has the full path, the part of the
+  path holding the character, whether it is a stub, the size, and what to do: rename and check
+  again, or archive it with P5's own desktop client. **Don't rename stub files** (`.p5a`/`.p5c`): a
+  stub's name tells Restore which file to bring back. Renaming a file inside a Final Cut library
+  breaks that clip's media link (relink in Final Cut afterwards).
 - **Named job + manifest (v0.5):** the job is submitted with the **full source folder path**
   as its title, so it appears in the **P5 job monitor** as the folder (not a generic "REST
   Archive job"). The accepted files (`path → P5 handle`) are recorded in the saved
@@ -514,8 +551,9 @@ receipt.**
   so the archive is **searchable by source path** and the origin shows on the entry. Only
   applied when the plan's index has a `description` key (a P5 default), so it never blocks
   archiving. It sends each path twice, doubling the size of the archive request; large archives
-  are sent in parts (4.6.3, above), so that is not a reason to turn it off. Turn it off if you
-  don't want the app writing metadata into your index.
+  are sent in parts (4.6.3, above), so that is not a reason to turn it off. **While it is on, P5 does not run the plan's own
+  metadata scripts (such as `exiftool.sh`) on these files**: it skips them for a file that arrives with metadata of its own (measured on P5
+  8.0.6). Previews are not affected. Turn it off for a plan that has one, or if you don't want the app writing metadata into your index.
 - **Plans that delete at the source (updated in 4.1):** a P5 archive plan can clean up
   after a successful job in two separate ways — remove the archived **files**, or remove
   the **files and their folders**. Either one marks the plan **"⚠ deletes files"** or
@@ -883,7 +921,8 @@ the app keeps a detailed log you can send for diagnosis.
 
 1. **Reproduce the problem** (e.g. select the plan + client and run the archive again).
 2. **Tools ▸ Export Anonymized Logs for Support… (4.6.3).** The window lists what goes in:
-   - **This app's session logs**, all of them (the app keeps the last 20).
+   - **This app's session logs** for the period you choose (4.6.7): **Today** (the default), **Last 7 days**, **Date range** or **All** (the
+     app keeps the last 20). The P5 server logs below follow the same period.
    - **P5 server logs from this Mac**, when the app runs on the P5 server: P5's system log
      (`/usr/local/aw/log/lexxsrv.log`) and its web server's access log
      (`/usr/local/aw/servers/lexxsrv/modules/nslog/access.log`), which shows every request P5

@@ -15,7 +15,13 @@ files, and archive the rest.
 
 ---
 
-## 🆕 v4.6.6 build 102 — The Archive sheet waits for its jobs
+## 🆕 v4.6.11 build 109 — Your plan and client, filled in
+
+Includes builds 103 to 108, which were not published. The Archive sheet remembers the plan and client per server; a plan that deletes is filled in only as a default you set with the delete block off, and Archive asks first. While *Tag archived files with their source path* is on, P5 skips the plan's metadata scripts for those files; the setting now says so. The fallback search stops by itself only when nothing moves, with a progress bar; files it did not reach are *Not checked*; the result names where each file was found and on which tape; barcodes are listed, and tapes are looked up while the screen is locked. Names ending in `*` or holding a backslash archive normally. Full **[4.6.11 release notes](API-V4.6.11-RELEASE-NOTES.md)**.
+
+---
+
+## v4.6.6 build 102 — The Archive sheet waits for its jobs
 
 After submitting, the Archive sheet re-checked the folder while P5 was still writing to tape, and then reset to an empty form asking for a plan and client again. While the jobs are still running, the sheet now stays open as *Archive submitted*, with the jobs, their report and **Close**, and the folder is not re-checked; check it again when P5's job monitor shows the jobs finished. When the jobs finish within the half-minute the app watches, it re-checks as before. The Archive sheet also warns when an earlier archive job for the folder is still running and holds Archive until it ends (**Archive anyway** overrides), as Delete does. Full **[4.6.6 release notes](API-V4.6.6-RELEASE-NOTES.md)**.
 
