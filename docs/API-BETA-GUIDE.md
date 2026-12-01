@@ -1,6 +1,6 @@
 # P5 Archive Manager API · User Guide
 
-**v4.6.11 build 109 — pre-release beta.** Talks to the **Archiware P5 REST API v8**
+**v4.6.12 build 113 — pre-release beta.** Talks to the **Archiware P5 REST API v8**
 (no `nsdchat`). It is separately installed from P5 Archive Manager CLI 3.x and has
 different settings, workflow, and behaviour. The API app is the primary development
 focus; both applications can remain installed while it is evaluated.
@@ -268,7 +268,7 @@ folder to a mapping. Check Details ▸ *How this was determined* lists every loc
 
 **Check Details is a summary with a window per part.** Open it from **Tools ▸ Check Details…** (or the
 toolbar's list icon): it shows the counts for the last check and a button for each part — *How this
-was determined*, *File provenance*, *Size matches (P5 overhead)*, *Size mismatches*, *Extra proof — entry handles*
+was determined*, *File provenance*, *Size matches (P5 overhead)*, *Different sizes*, *Extra proof — entry handles*
 and *Deep verify* — each of which opens in its own window, so a long list never holds up the others.
 The file lists are shown a page at a time (200 rows) with a name filter; the complete list is in the
 proof CSV.
@@ -413,8 +413,19 @@ the partial result.
   - `✓ exact` — P5's size equals the disk size (rare: see below)
   - `✓ matched (+P5 overhead)` — P5's size is larger than the disk file by a small per-file
     overhead, up to 4,096 bytes; counted as archived. **This is the normal result.**
-  - `⚠ size mismatch` — same name, but P5's size is larger by more than that, or the disk file is
-    *larger* than P5's copy (changed since it was archived) (review; **not** deletable)
+  - `✓ archived (larger in P5)` — P5 is larger by more than that, but the modification date agrees, or the
+    file's own attributes and resource fork account for it. Archived; not offered for deletion in 4.6.12.
+  - **Different from P5's copy** — same name, another size. Each group says what it is and what to do:
+    - *Changed since archived* — newer on disk. **Archive these…** to have this version in P5.
+    - *P5 has only a link* — the real file is on disk. **Archive these…**
+    - *Link on disk, real file in P5* — common inside FCP libraries. Nothing to do.
+    - *Empty or stand-in file on disk* — nothing to do; never archived over the original.
+    - *Different size, reason not known* — look at the sizes, then **Archive these anyway…** or **Ignore**.
+
+    All of them stay on disk. After archiving again, P5 lists the new copy; do not count on restoring the older one.
+  - *Archived, date differs* — the size matches but the date is not the one P5 recorded. Copying can do that,
+    and so can editing: look before deleting.
+  - **Save Differences (no names)** — a CSV of sizes, dates and results to send for help, with no names in it.
   - `＋ not archived` — P5 doesn't have it
   - `↪` marks a symlink; `✓ link matched` means P5 also holds it as a link entry (a link has no
     bytes to compare, and P5's REST API does not expose where the link points)
@@ -558,7 +569,7 @@ receipt.**
   after a successful job in two separate ways — remove the archived **files**, or remove
   the **files and their folders**. Either one marks the plan **"⚠ deletes files"** or
   **"⚠ deletes files and folders"** in the picker, with a matching warning on selection,
-  in the confirm dialog and in Server info. Such a plan deletes **P5-side, without the
+  in the confirm dialog and in P5 Server Info. Such a plan deletes **P5-side, without the
   app's proof/receipt** — for the proof-first workflow, archive with a plan that keeps
   your originals, then let the app delete (with receipt).
 - **Block archive plans that delete at the source (4.1, Settings ▸ Archiving, ON by
@@ -749,7 +760,7 @@ job id added the moment P5 accepts it. A request that times out is reported as
 *delivery uncertain* — check P5's job list before submitting again, because a second
 submission is a second job.
 
-### Browse the index (Tools ▸ Browse Index…)
+### Browse the index (Tools ▸ Browse P5 Archive Index…)
 
 Browse lists one level of an archive index at a time — the raw view of what P5 stores,
 with the raw JSON response underneath for diagnostics. It's its own window (4.3.2),
@@ -766,7 +777,7 @@ to see the index with your own eyes:
   confirming which index a folder actually lives in. The diagnostics line names the
   index and full URL of every request.
 - Names P5 stores with caret-hex encodings (e.g. `\` as `^5c`) are navigable.
-- **Server Info** (also its own Tools-menu window) shows its own raw JSON response for
+- **P5 Server Info** (also its own Tools-menu window) shows its own raw JSON response for
   List clients / List archive plans now too (4.3.3), instead of it only appearing here.
 
 ---
@@ -806,7 +817,7 @@ to see the index with your own eyes:
   keeps the local folder connected.
 - **Per-server storage-path mapping (v0.8)** with validation, preview, longest-prefix
   selection, and explicit local/P5 evidence labels.
-- **Size verification** with exact/close/mismatch verdicts; symlink detection.
+- **Size verification** with exact/close/different verdicts; symlink detection.
 - **Per-file provenance** list (the delete proof) — incl. volume location, media type, index.
 - **P5 Volumes / Barcodes** pills, populated live; **persistent volume→barcode cache**.
 - **Proof report (CSV + TXT)** — written before any delete and on demand.
@@ -825,8 +836,10 @@ to see the index with your own eyes:
 - **Browse** the archive index + **raw JSON** viewer (diagnostics) — with an **index
   picker** and a **Roots menu** (4.3.3: `Volumes`, `mnt`, or configured imported-volume
   roots) to start exploring without guessing the first path segment.
-- **Server info**: clients & plans (with names), volume-cache size + Clear, and its own
-  raw JSON response disclosure (4.3.3).
+- **P5 Server Info**: **archive volumes (4.6.12)** — *List archive volumes* asks P5 about each volume and shows the
+  archive ones, filtered by *Appendable* or *Full or read-only*, *Online* or *Offline*, and by text. Online is what P5
+  reports for the volume. Also clients & plans (with names), volume-cache size + Clear, and the last raw JSON
+  response. Its own window under **Tools ▸ P5 Server Info…**.
 - **Non-BMP filename detection (4.3.3)** — a file whose name contains an emoji or other
   character P5's REST connection can't address is flagged and excluded from an Archive
   submission, instead of failing the job or silently vanishing from one.
@@ -896,9 +909,8 @@ Known caveats:
 - **Filenames with emoji or other non-BMP characters can't be archived through P5's
   REST API at all** — a confirmed P5 server limitation (not this app). The Archive
   sheet flags and excludes them; everything else in the folder archives normally.
-- **P5-overhead allowance = 4,096 bytes** for a size match (observed: 178–710). A file with unusually
-  heavy extended attributes could exceed it and show as a mismatch until reviewed; the provenance
-  list shows each exact difference.
+- **P5-overhead allowance = 4,096 bytes** for a size match (real files: 178–3,230). Above it, a file matches by date or by what its
+  attributes predict. Over a network share the attributes P5 saw may not be visible (not tested).
 - **Sub-directory case:** only the *base* path is case-corrected; nested folders use the
   disk's casing, so a nested folder whose case differs from P5 may show as not-archived.
 

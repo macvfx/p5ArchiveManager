@@ -15,7 +15,13 @@ files, and archive the rest.
 
 ---
 
-## 🆕 v4.6.11 build 109 — Your plan and client, filled in
+## 🆕 v4.6.12 build 113 — What a different size means
+
+Includes builds 110 to 112, which were not published. P5's normal extra bytes no longer read as a mismatch: a file counts as archived when its date agrees and P5 is only slightly larger, or its attributes account for the difference, and links, empty files and stand-ins never count as the original. Every other difference is grouped with what to do about it, and **Save Differences (no names)** makes a CSV to send. P5 Server Info lists archive volumes by appendable and online. Check Details and the Tools windows are clearer, and the proof CSV's headings line up. Which files Delete may remove has not changed. Full **[4.6.12 release notes](API-V4.6.12-RELEASE-NOTES.md)**.
+
+---
+
+## v4.6.11 build 109 — Your plan and client, filled in
 
 Includes builds 103 to 108, which were not published. The Archive sheet remembers the plan and client per server; a plan that deletes is filled in only as a default you set with the delete block off, and Archive asks first. While *Tag archived files with their source path* is on, P5 skips the plan's metadata scripts for those files; the setting now says so. The fallback search stops by itself only when nothing moves, with a progress bar; files it did not reach are *Not checked*; the result names where each file was found and on which tape; barcodes are listed, and tapes are looked up while the screen is locked. Names ending in `*` or holding a backslash archive normally. Full **[4.6.11 release notes](API-V4.6.11-RELEASE-NOTES.md)**.
 
