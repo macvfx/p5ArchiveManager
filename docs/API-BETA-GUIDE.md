@@ -1,6 +1,6 @@
 # P5 Archive Manager API · User Guide
 
-**v4.6.12 build 113 — beta.** Talks to the **Archiware P5 REST API v8**
+**v4.6.13 build 116 — beta.** Talks to the **Archiware P5 REST API v8**
 (no `nsdchat`). It is separately installed from P5 Archive Manager CLI 3.x and has
 different settings, workflow, and behaviour. The API app is the primary development
 focus; both applications can remain installed while it is evaluated.
@@ -335,9 +335,13 @@ handles* so the new copy on a readable tape frees them — the basic check only 
 
 **Temporary files.** Settings ▸ Archiving ▸ *Temporary files* has *Ignore known temporary files in a
 check*, off by default. Office keeps a lock file (`~$Budget.docx`) next to a document while it is open,
-and Windows leaves `Thumbs.db` and `desktop.ini`; none is project content, but each reads as "not
-archived" and keeps *Safe to delete* off. With the option on, the next check leaves out `~$*`,
-`~WRL*.tmp`, `Thumbs.db` and `desktop.ini` and nothing else. They are listed under the result (with why,
+and Windows leaves `Thumbs.db` and `desktop.ini`. A folder copied off a Synology as plain files brings
+its index cache (an `@eaDir` folder in each folder, with thumbnails and `SYNOINDEX_MEDIA_INFO` files),
+sometimes a `#recycle` folder, and `…@SynoEAStream` / `…@SynoResource` files holding Mac metadata.
+None is project content, but each reads as "not archived" and keeps *Safe to delete* off. With the
+option on, the next check leaves out `~$*`, `~WRL*.tmp`, `Thumbs.db`, `desktop.ini`, everything inside
+a folder named exactly `@eaDir` or `#recycle` (4.6.13), and names ending `@SynoEAStream` or
+`@SynoResource` — and nothing else. They are listed under the result (with why,
 and their total size), in the proof report's *IGNORED TEMPORARY FILES* section and in the session log, are
 counted nowhere, and are never deleted. Hidden files and `.DS_Store` are always skipped.
 
@@ -351,7 +355,9 @@ choose which of its sources (TSV inventories, P5 Archive Browser's catalogue, im
 it uses.
 A file it finds counts only when it has the same path inside the folder, under a folder of the same
 name or, for a renamed folder, where most of the files are; a file that only shares the name is
-listed as not archived with a possible match (4.6.8). Files it did not get to are **Not checked**,
+listed as not archived with a possible match (4.6.8). A possible match is a lead to check by hand,
+never proof, and only a name with the same extension is offered (4.6.13), so a camera card's `.CPF`
+and `.XML` sidecars are not offered as their `.MXF` clip. Files it did not get to are **Not checked**,
 which is neither archived nor not archived: they are not deleted and not offered for archiving.
 The result names the source (4.6.9): *Found through P5 Archive Browser's catalogue (N), confirmed by
 P5*. In File provenance and the proof report each file has its source, the P5 folder it was found in,

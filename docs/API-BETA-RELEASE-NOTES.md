@@ -15,7 +15,13 @@ files, and archive the rest.
 
 ---
 
-## 🆕 v4.6.12 build 113 — What a different size means
+## 🆕 v4.6.13 build 116 — Less noise from copied folders
+
+Includes builds 114 and 115, which were not published. With **Ignore known temporary files** on, a check now also leaves out a Synology's leftovers: everything inside `@eaDir` and `#recycle` folders, and files ending `@SynoEAStream` or `@SynoResource`. They are listed with why and never deleted. A possible match now needs the same extension, so `.CPF` and `.XML` sidecars are no longer offered for their `.MXF` clip; no file's archived result changes. Full **[4.6.13 release notes](API-V4.6.13-RELEASE-NOTES.md)**.
+
+---
+
+## v4.6.12 build 113 — What a different size means
 
 Includes builds 110 to 112, which were not published. P5's normal extra bytes no longer read as a mismatch: a file counts as archived when its date agrees and P5 is only slightly larger, or its attributes account for the difference, and links, empty files and stand-ins never count as the original. Every other difference is grouped with what to do about it, and **Save Differences (no names)** makes a CSV to send. P5 Server Info lists archive volumes by appendable and online. Check Details and the Tools windows are clearer, and the proof CSV's headings line up. Which files Delete may remove has not changed. Full **[4.6.12 release notes](API-V4.6.12-RELEASE-NOTES.md)**.
 
