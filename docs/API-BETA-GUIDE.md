@@ -9,8 +9,7 @@ focus; both applications can remain installed while it is evaluated.
 > destructive actions. Provided **as-is, with no warranty of any kind**. Test on
 > disposable data and verify the receipts before trusting it with real projects.
 
-Testers focusing on the new storage workflow should use the
-**[v0.8 Phase 1 tester notes](API-BETA-V0.8-TESTER-NOTES.md)**.
+For the current preview/metadata workflow, use **[the 4.7.0 workflow guide](API-PREVIEWS-METADATA.md)**. Historical storage-path validation remains documented in the [v0.8 Phase 1 tester notes](API-BETA-V0.8-TESTER-NOTES.md).
 
 ## New in 4.7.0: previews, metadata and field setup
 
