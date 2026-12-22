@@ -1,6 +1,6 @@
 # P5 Archive Manager API · User Guide
 
-**v4.6.13 build 116 — beta.** Talks to the **Archiware P5 REST API v8**
+**v4.7.0 build 128 — beta.** Talks to the **Archiware P5 REST API v8**
 (no `nsdchat`). It is separately installed from P5 Archive Manager CLI 3.x and has
 different settings, workflow, and behaviour. The API app is the primary development
 focus; both applications can remain installed while it is evaluated.
@@ -11,6 +11,12 @@ focus; both applications can remain installed while it is evaluated.
 
 Testers focusing on the new storage workflow should use the
 **[v0.8 Phase 1 tester notes](API-BETA-V0.8-TESTER-NOTES.md)**.
+
+## New in 4.7.0: previews, metadata and field setup
+
+Optional Archive enrichment runs locally with an enabled non-deleting plan; existing-entry Fill missing adds supported enrichment without rearchiving. Re-check shows available coverage and Nothing needs adding when current. Settings adds CT-compatible/generic field setup and mapping compatible existing fields, preserving current definitions and values. Saved enrichment queues support up to 1,000 files in 25-file batches, with verified completion and protected cache cleanup.
+
+Read [the workflow guide](API-PREVIEWS-METADATA.md) before testing, including source-side JPEG staging, callback/tool requirements, schema review and recovery. Field creation is explicit, not part of a folder re-check; test it on a disposable index first. [Full 4.7.0 notes](API-V4.7.0-RELEASE-NOTES.md).
 
 ---
 

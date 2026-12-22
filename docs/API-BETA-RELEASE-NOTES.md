@@ -1,5 +1,10 @@
 # P5 Archive Manager API — release history
 
+## 4.7.0 build 128 — previews, metadata and field setup
+
+Optional local archive/enrichment, fill-missing for existing archives, read-only coverage, CT/generic/existing field setup, resumable 1,000-file queues, source-side JPEG staging and protected completed-cache cleanup. See [the full notes](API-V4.7.0-RELEASE-NOTES.md) and [workflow guide](API-PREVIEWS-METADATA.md). Existing definitions/values are preserved; field creation is an explicit Settings action and should first be tested on a disposable index.
+
+
 Every release of the REST API edition of P5 Archive Manager, newest first: the current
 **4.x** line, then the **0.x** betas it grew out of and the `0.10.1+24` bridge between
 them. The app talks to the **Archiware P5 REST API v8** — no `nsdchat` dependency — and does
