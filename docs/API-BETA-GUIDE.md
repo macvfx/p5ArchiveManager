@@ -1,6 +1,6 @@
 # P5 Archive Manager API · User Guide
 
-**v4.7.0 build 128 — beta.** Talks to the **Archiware P5 REST API v8**
+**v4.7.1 build 129 — beta.** Talks to the **Archiware P5 REST API v8**
 (no `nsdchat`). It is separately installed from P5 Archive Manager CLI 3.x and has
 different settings, workflow, and behaviour. The API app is the primary development
 focus; both applications can remain installed while it is evaluated.
@@ -9,7 +9,11 @@ focus; both applications can remain installed while it is evaluated.
 > destructive actions. Provided **as-is, with no warranty of any kind**. Test on
 > disposable data and verify the receipts before trusting it with real projects.
 
-For the current preview/metadata workflow, use **[the 4.7.0 workflow guide](API-PREVIEWS-METADATA.md)**. Historical storage-path validation remains documented in the [v0.8 Phase 1 tester notes](API-BETA-V0.8-TESTER-NOTES.md).
+For the current preview/metadata workflow, use **[the workflow guide](API-PREVIEWS-METADATA.md)**. Historical storage-path validation remains documented in the [v0.8 Phase 1 tester notes](API-BETA-V0.8-TESTER-NOTES.md).
+
+## New in 4.7.1
+
+The caption in the main window says what the app is for, and Help has a new entry, *JPEG validation before attachment*. Checking, archiving, restoring, deleting, previews and metadata work as in 4.7.0. [4.7.1 notes](API-V4.7.1-RELEASE-NOTES.md).
 
 ## New in 4.7.0: previews, metadata and field setup
 

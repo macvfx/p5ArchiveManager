@@ -1,5 +1,9 @@
 # P5 Archive Manager API — release history
 
+## 4.7.1 build 129 — the main window says what the app is for
+
+The caption under the app's name now says what the app does, and wraps in a narrow window. Help explains how a generated preview is checked before it is sent to P5. Nothing else changes from 4.7.0. See [the full notes](API-V4.7.1-RELEASE-NOTES.md).
+
 ## 4.7.0 build 128 — previews, metadata and field setup
 
 Optional local archive/enrichment, fill-missing for existing archives, read-only coverage, CT/generic/existing field setup, resumable 1,000-file queues, source-side JPEG staging and protected completed-cache cleanup. See [the full notes](API-V4.7.0-RELEASE-NOTES.md) and [workflow guide](API-PREVIEWS-METADATA.md). Existing definitions/values are preserved; field creation is an explicit Settings action and should first be tested on a disposable index.
