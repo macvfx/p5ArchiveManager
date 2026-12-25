@@ -22,6 +22,8 @@ Enrichment queues accept 1–1,000 matching files and process 25-file children; 
 
 JPEGs stage in unique hidden folders beside the originals. This Mac must be able to write there; P5 must be able to import the exact staged path. REST sends the path, not the JPEG bytes. Confirmed consumed staging is removed. Settings storage usage/cleanup reclaims only completed preview caches, retaining compact receipts and unfinished/uncertain recovery data. Schema receipts are retained too.
 
+**Preview size** (since 4.8.0) in Settings ▸ Archiving sets the long side of each generated JPEG: 320, 640 (default) or 1280 px. Click *Check plan and save as archive default* to keep the choice. Smaller media keeps its own size. Previews already in P5 are not changed, and a saved queue keeps the size it started with.
+
 A generated JPEG must decode fully and fit within 50 MiB and 20 megapixels. Manager reads it again before staging and checks the staged copy too. If a reviewed preview is damaged, missing or changed, its update is held: use Read and compare again to make a new one. This does not prove that the original media is healthy or that P5 displays the preview.
 
 Text receipts, MHL/CSV/log artifacts and aliases are not video. Evidence classification is a role, not proof of hash verification. Proxies require supporting receipt context to be classified as proxies. Source files/paths are unchanged, and populated incorrect old metadata is not automatically corrected.
@@ -30,4 +32,4 @@ Text receipts, MHL/CSV/log artifacts and aliases are not video. Evidence classif
 
 Use two disposable online originals on a plan that keeps sources. Archive without enrichment, re-check, fill missing, then verify the same entry handles/archive times plus the new preview/metadata in P5 Archive Search. Re-check again: expect Nothing needs adding and no new archive job or update. Separately test field creation on a disposable index; the existing CT fields can be tested by reuse/Save mappings only without schema mutation.
 
-See the [4.7.1](API-V4.7.1-RELEASE-NOTES.md) and [4.7.0](API-V4.7.0-RELEASE-NOTES.md) release notes and [the complete API guide](API-BETA-GUIDE.md). This app remains beta. Verify sources, P5 results and receipts before any destructive action.
+See the [4.8.0](API-V4.8.0-RELEASE-NOTES.md), [4.7.1](API-V4.7.1-RELEASE-NOTES.md) and [4.7.0](API-V4.7.0-RELEASE-NOTES.md) release notes and [the complete API guide](API-BETA-GUIDE.md). This app remains beta. Verify sources, P5 results and receipts before any destructive action.

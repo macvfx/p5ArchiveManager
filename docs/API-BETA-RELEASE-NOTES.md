@@ -1,5 +1,9 @@
 # P5 Archive Manager API — release history
 
+## 4.8.0 build 130 — preview size and a Help sidebar
+
+Choose 320, 640 or 1280 px for new previews; the default is now 640 instead of 1,024. Small videos are no longer enlarged, and saving the archive default also applies to *Fill missing previews + metadata*. Help is sorted into topics in a sidebar. See [the full notes](API-V4.8.0-RELEASE-NOTES.md).
+
 ## 4.7.1 build 129 — the main window says what the app is for
 
 The caption under the app's name now says what the app does, and wraps in a narrow window. Help explains how a generated preview is checked before it is sent to P5. Nothing else changes from 4.7.0. See [the full notes](API-V4.7.1-RELEASE-NOTES.md).

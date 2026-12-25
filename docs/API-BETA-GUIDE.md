@@ -1,6 +1,6 @@
 # P5 Archive Manager API · User Guide
 
-**v4.7.1 build 129 — beta.** Talks to the **Archiware P5 REST API v8**
+**v4.8.0 build 130 — beta.** Talks to the **Archiware P5 REST API v8**
 (no `nsdchat`). It is separately installed from P5 Archive Manager CLI 3.x and has
 different settings, workflow, and behaviour. The API app is the primary development
 focus; both applications can remain installed while it is evaluated.
@@ -10,6 +10,10 @@ focus; both applications can remain installed while it is evaluated.
 > disposable data and verify the receipts before trusting it with real projects.
 
 For the current preview/metadata workflow, use **[the workflow guide](API-PREVIEWS-METADATA.md)**. Historical storage-path validation remains documented in the [v0.8 Phase 1 tester notes](API-BETA-V0.8-TESTER-NOTES.md).
+
+## New in 4.8.0
+
+**Settings ▸ Archiving ▸ Preview size** sets the long side of each generated preview: 320, 640 (default) or 1280 px. Previews were 1,024 px before. Small videos are no longer enlarged. **Help ▸ P5 Archive Manager Help** has a sidebar of topics, including What's New. [4.8.0 notes](API-V4.8.0-RELEASE-NOTES.md).
 
 ## New in 4.7.1
 
