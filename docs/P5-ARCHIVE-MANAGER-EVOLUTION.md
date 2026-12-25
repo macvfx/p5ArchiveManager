@@ -3,8 +3,7 @@
 ## Methodology, architecture, security, and tool evolution
 
 **Scope:** public repository and source-history review through **P5 Archive Manager API
-4.6.1 (build 84), released 2026-11-21**, plus the 4.6.2 work in testing at the time of
-writing (marked as such; it is not a release).
+4.8.0 (build 130), released 2026-12-25**.
 
 P5 Archive Manager did not begin as a conventional application. It began as a focused
 operational question expressed as a shell procedure:
@@ -44,7 +43,10 @@ The most important evolution was therefore not visual. It was methodological:
 | 2026-11-03 to 2026-11-05 | **Stub and recovery-aware manager, 4.3-4.4** | The app learned to recognise and restore `.p5c`/`.p5a` stubs, promoted Delete and Archive to parallel main actions, excluded filenames the REST layer could not safely archive, and reused the project-restore search engine when an ordinary folder check could not locate relocated or label-rooted media. |
 | 2026-11-10 | **Deployable site configuration, 4.5** | Server-list import/export, reviewed discovery, site settings, path rules, historical roots, optional enforced settings, and site-file import/export turned a single-user utility into a tool that can be configured consistently across multiple Macs without exporting passwords or certificate pins. |
 | 2026-11-21 | **Multi-storage and unreadable-tape awareness, 4.6.1** | Check swaps each storage's root in and lists every location tried, so a folder archived from several storages is found whole. Per server, LTO generations the drives cannot read can be ticked, and files held only on them stop counting as archived and join the Archive button. An entry-handles window says what to do about files P5 did not confirm; Check Details became a window per part; known temporary files can optionally be ignored. |
-| 2026-11 (in testing as 4.6.2, unreleased) | **A check that survives a slow P5, and sizes that follow P5** | GET requests retry with back-off on timeouts, and a check that still loses P5 can be resumed from its cached listings. Delete runs its file-system work off the main thread and shows live progress. Size matching was rewritten from measured P5 behaviour (see section 6). |
+| 2026-11-23 | **A check that survives a slow P5, and sizes that follow P5, 4.6.2** | GET requests retry with back-off on timeouts, and a check that still loses P5 can be resumed from its cached listings. Delete runs its file-system work off the main thread and shows live progress. Size matching was rewritten from measured P5 behaviour (see section 6). |
+| 2026-11-27 to 2026-12-01 | **Large jobs, clearer differences and safer support, 4.6.3-4.6.13** | Large archives are sent in parts to stay under P5's request limit, and Delete waits for this app's running archive jobs. Logs can be exported with names replaced. The fallback search names where it found each file and never reports an unsearched file as not archived. The Archive sheet remembers the plan and client per server. Files whose size differs are grouped by reason, and Synology leftovers can be ignored. |
+| 2026-12-22 | **Previews and metadata, 4.7.0** | The app makes previews and reads metadata on the operator's Mac, after a new archive or for entries already in P5, without archiving again. It fills only what is missing, reports what each file still needs after a check, and can set up or reuse P5 metadata fields. Queues of up to 1,000 files can be paused and resumed. |
+| 2026-12-24 to 2026-12-25 | **Clearer app, chosen preview size, 4.7.1-4.8.0** | The main window says what the app is for, Help became a sidebar of topics, and the preview size can be set to 320, 640 or 1280 px. |
 
 ## Methodology changes
 
@@ -129,7 +131,9 @@ The rule now follows that behaviour:
 
 - equal sizes are an exact match;
 - P5 larger by 1 to 4096 bytes is a close match, labelled as P5 overhead;
-- P5 larger by more, or smaller than the disk, is a mismatch;
+- P5 larger by more counts as archived only when the modification date agrees or the file's
+  attributes account for it (since 4.6.12);
+- anything else, including P5 smaller than the disk, is listed as different, with a reason;
 - a symbolic link on disk matches only a P5 Link entry;
 - exact byte counts and the difference are shown, with a plain-language explanation of
   why the extra bytes are normal.

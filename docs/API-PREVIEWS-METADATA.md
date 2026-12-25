@@ -2,6 +2,17 @@
 
 For P5 Archive Manager API 4.7.0 and later (beta). Requires macOS 14.6 or later on Intel or Apple silicon. Test on disposable media and verify the result in your P5 environment.
 
+## Which files get a preview
+
+| File | Preview | How it is made |
+|---|---|---|
+| Video | Yes | One frame, taken 10% of the way in or at 30 seconds, whichever comes first. If that fails, the first frame. Needs ffmpeg, and a format it can read. |
+| Still image | Yes | A smaller JPEG copy, for formats macOS can open. Does not need ffmpeg. |
+| Audio | No | Shown as *Not applicable*. Its metadata is still read. |
+| Documents, logs, checksum lists, archives, links | No | Not treated as media. |
+
+A file whose format the tools can't read gets no preview and shows a warning. Its metadata can still be used if it could be read. Your original files are not changed.
+
 ## One-time setup
 
 In Settings › Archiving, select a non-deleting plan/client for optional fresh archive enrichment. Check in P5 that preview/metadata callbacks are absent; the app reads retention flags but the tested REST response does not expose callback configuration. Configure ffmpeg/ffprobe and optional ExifTool on this Mac. Missing tools are reported and useful results remain available.

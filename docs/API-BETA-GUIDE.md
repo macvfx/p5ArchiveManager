@@ -50,14 +50,14 @@ Servers are managed in **Settings** (the **⌘,** window, or the **⚙️ gear**
 of the main window), so you can keep several P5
 servers and switch between them.
 
-1. Open **Settings** (⌘,) → **P5 Servers**. Use **Add** for a new server, then enter:
+1. Open **Settings** (⌘,) → **Servers**. Use **Add** for a new server, then enter:
    - **Host/IP**, **Port** (usually `8000` for the REST API), **API** (`v1`)
    - **Username**, **Index** (e.g. `Default-Archive`)
    - **Password** → **Save** (stored in your Keychain, **per server**)
 2. Click **Test Connection** → expect ✅.
-3. (Optional) In the **Archive index search** section, toggle **Search all archive
-   indexes** if a file might live in any index, not just the one named above.
-4. (Optional) Under **Path mapping**, add the current local storage prefix and the path
+3. (Optional) In **Archiving ▸ Search other archive indexes**, choose *All indexes* or
+   *Only the ones I choose* if a file might live in an index other than the one named above.
+4. (Optional) Under **Sources ▸ Path mapping**, add the current local storage prefix and the path
    prefix recorded in this server's P5 index.
 
 Back on the main window, the compact **server picker** at the top selects which server
@@ -72,7 +72,7 @@ If your servers are already set up in P5 Health Check, P5 Archive Search or P5 A
 Overview, you do not need to type them in again. Those apps share a file named
 `P5Servers.json`.
 
-- **Settings ▸ P5 Servers ▸ Import Servers JSON…** — choose the file. Servers you do not
+- **Settings ▸ Servers ▸ Import Servers JSON…** — choose the file. Servers you do not
   have are added; ones already configured are skipped. Two entries count as the same
   server when host, port and username match, so renaming a server does not bring it back.
 - **Export Servers JSON…** — saves this app's servers in the same format. The file holds
@@ -175,8 +175,9 @@ is re-read when the app opens, when it comes to the front, and when Settings ope
 replacing it needs no relaunch.
 
 **Help & welcome guide.** On first launch the main window shows a short welcome panel.
-The **Help** menu has **P5 Archive Manager Help** (⌘?) — getting-started steps and an
-Advanced-tools explainer — plus **Show Welcome Guide Again** (also in **Settings ▸
+The **Help** menu has **P5 Archive Manager Help** (⌘?) — a window with a sidebar of
+topics: getting started, What's New, checking, archiving, previews and metadata, deleting,
+restoring and reference (4.8.0) — plus **Show Welcome Guide Again** (also in **Settings ▸
 General**). The **About** window (App menu) shows the version.
 
 ---
@@ -225,18 +226,19 @@ current path: it was moved after archiving, or it lived on older storage over th
 `Volumes/ServerOld/Stuff` or `mnt/Primary/SharedNFS`).
 
 For that, Settings has **Historical archived locations** — an ordered, per-server list
-of older P5 storage roots, one per line. When a check finds **nothing archived** at the
-current (or mapped) path, the app automatically looks for the dropped folder's **name**
-under each location in order — case-insensitively, and across every index when *Search
-all archive indexes* is on. A location only wins when the check **actually finds
+of older P5 storage roots, one per line. When a check finds **none, or only some,** of the
+files at the current (or mapped) path, the app automatically looks for the dropped folder
+under each location in order — case-insensitively, and across the other indexes when those
+are searched too. When some files were already found, it asks only about the rest (4.6.1). A location only wins when the check **actually finds
 archived files** there: a same-named folder that exists but holds none of these files is
 noted and the search moves on to the next location.
 
 - The result always says which location won and what else was tried.
 - If no location has hits, the result lists everything tried — so **not archived** means
   "not archived anywhere the app knows about", not just "not at this path".
-- The lookup is by the folder's **name** (its last path component), since the
-  surrounding structure is exactly what changes between storage generations.
+- The lookup tries the folder's path at several depths, such as year and project, and ends
+  with just the folder's **name**, since the surrounding structure is what changes between
+  storage generations.
 - A connection problem during the fallback probing is reported as *undetermined*, never
   as "not found".
 
@@ -257,7 +259,7 @@ list of every local file and runs it through **Restore from Project File's own e
 — the same TSV/P5 Archive Browser search by name, imported-volume label prefixes, and
 relocated-media walk described under *How each item is found*, below — then folds the
 per-file results back into this window's result. It uses whatever Restore is already
-configured to use (Settings ▸ TSV inventories, ▸ Imported volumes); nothing extra to set
+configured to use (Settings ▸ Sources ▸ TSV inventories and Imported volumes); nothing extra to set
 up. The result says so when this is how it was found. **Tools ▸ Check Folder (via
 Restore Search)…** (just below) runs that same engine directly, on demand, which is
 faster when you already expect to need it.
@@ -439,6 +441,11 @@ the partial result.
     - *P5 has only a link* — the real file is on disk. **Archive these…**
     - *Link on disk, real file in P5* — common inside FCP libraries. Nothing to do.
     - *Empty or stand-in file on disk* — nothing to do; never archived over the original.
+    - *Looks like an interrupted copy* (4.7.0) — smaller on disk, at an exact number of MiB, where a copy
+      that stopped part-way leaves a file. P5's copy is likely the whole one: restore it if you need it.
+      Never offered for archiving.
+    - *Resource fork kept beside it* (4.7.0) — P5 is larger and a `…@SynoResource` file from a Synology sits
+      beside the disk copy, holding the fork it lost. P5's copy is the complete one. Never offered for archiving.
     - *Different size, reason not known* — look at the sizes, then **Archive these anyway…** or **Ignore**.
 
     All of them stay on disk. After archiving again, P5 lists the new copy; do not count on restoring the older one.
@@ -467,8 +474,8 @@ visual weight (red and blue) — Delete cleans up what's already archived, Archi
 the rest archived so it, too, can be deleted later.
 
 ### Delete
-The **Delete** button appears only when there are `exact`/`close` (proven-archived)
-files. Clicking it does **not** delete immediately — it opens a confirmation sheet
+The **Delete** button appears only when there are proven-archived files (`exact` or
+`matched`). Clicking it does **not** delete immediately — it opens a confirmation sheet
 (what will happen, the files in scope, proof-of-archive links, and typing **DELETE** to
 confirm) so deletion is always a deliberate step:
 
@@ -609,6 +616,30 @@ receipt.**
   still running* and holds Archive (**Archive anyway** overrides). Note: P5 indexing can lag job completion — if a re-check still shows files as
   not-archived, the job is likely still finishing; re-check again a moment later.
 
+### Previews and metadata (4.7)
+
+P5 can show a preview picture and media details for each archived file. The app can make and add them, using
+tools on this Mac.
+
+- **Which files.** Videos and still images get a preview. Audio and documents don't, and show *Not applicable*.
+  Metadata is read from video, audio and image files.
+- **Once, before you start.** In **Settings ▸ Archiving**, set up ffmpeg and ffprobe (and ExifTool if you
+  have it), a plan that keeps the originals, and the **Preview size**. Choose the P5 fields to fill under
+  **Metadata fields and mappings**.
+- **New files.** Tick **Generate previews and add metadata after archiving** in the Archive sheet.
+- **Files already in P5.** Check the folder, then use **Fill missing previews + metadata**. Nothing is
+  archived again.
+- **What still needs doing.** After a check, the app reads what P5 already has. *Nothing needs adding* means
+  the folder is up to date; **Preview and metadata status…** lists each file.
+- **What is protected.** Existing previews and filled-in values are kept, unless you turn on the optional
+  review and choose to replace them there. Your original files are not changed.
+- **Large folders.** Up to 1,000 files go in one queue, 25 at a time. Pause it, and reopen it from
+  **Tools ▸ Archive previews + metadata**.
+
+Each file must be readable on this Mac at its original location, and P5 must be able to read the folder it is
+in. The full steps, limits and a first test are in **[Previews, metadata and field
+setup](API-PREVIEWS-METADATA.md)**.
+
 ### Deep verify (paranoid)
 - **Deep verify — entire P5 folder** (Tools ▸ Check Details, or the toolbar's list
   icon — also offered as the first step of the Delete confirmation sheet) does a full
@@ -711,7 +742,7 @@ is confirmed with P5 before the row counts as archived.
 
 1. **The server's index, then every other index** (with *Search all archive indexes*),
    at the project's path after your path mappings — one folder listing per folder.
-2. **TSV inventories**, when a folder is set (*Settings ▸ TSV inventories*, or in the
+2. **TSV inventories**, when a folder is set (*Settings ▸ Sources ▸ TSV inventories*, or in the
    window). P5 exports one inventory per volume (tape), a `.tsv` named by volume ID; every
    `.tsv` in the folder and its subfolders is read, six- or eight-column. Each project
    file is looked up **by name**, and the row's **entry handle** is confirmed in one
@@ -721,7 +752,7 @@ is confirmed with P5 before the row counts as archived.
    (*Look files up in P5 Archive Browser's tape catalogue*, on by default). The same
    lookup by name from its database, which it builds from the TSVs imported there;
    read-only.
-4. **Imported-volume roots** from *Settings ▸ Imported volumes*, as a fallback rule: each
+4. **Imported-volume roots** from *Settings ▸ Sources ▸ Imported volumes*, as a fallback rule: each
    project path is looked up in the imported-volumes index once, without the volume's root, which
    is how P5 stores it.
 5. **Listing the imported volumes**, for media moved before archiving. A project that says
@@ -752,7 +783,7 @@ included it failed on a live server. A listing does work from the plain label
 labels.
 
 To give the app the labels, use **Find imported volumes…**, in the *Imported volumes* box of Search
-options in the Restore window, or in *Settings ▸ Imported volumes*. It tries each volume's label as
+options in the Restore window, or in *Settings ▸ Sources ▸ Imported volumes*. It tries each volume's label as
 a top-level name in the index and lists the ones the index answers for, with the folders inside; it
 only reads, and it has a Stop button. Tick the ones you want and add them. A label with no volume
 record cannot be found that way, so **Add names by hand** takes a pasted list and checks each name
@@ -803,6 +834,15 @@ to see the index with your own eyes:
 
 ## 4. Feature list (working)
 
+- **Previews and metadata (4.7)** — after an archive, or for files already in P5: previews of videos and
+  still images, missing metadata filled in, existing values kept. Preview size of 320, 640 or 1280 px (4.8.0).
+- **Preview and metadata status after a check (4.7)** — read-only; shows what each file still needs.
+- **Metadata field setup (4.7)** — CT-compatible, generic or existing P5 fields, reviewed before any is added.
+- **Help with a sidebar of topics (4.8.0)**, including What's New.
+- **What a different size means (4.6.12)** — files grouped by reason, each with what to do.
+- **Plan and client remembered per server (4.6.11)**, with an optional default.
+- **Large archives sent in parts (4.6.3)** — each part its own P5 job and receipt.
+- **Delete and Archive wait for a running archive job (4.6.4, 4.6.6)** started by this app for the folder.
 - **Multi-server** manager in Settings (⌘,); per-server Keychain password; Test Connection.
 - **Retry and Resume Check (4.6.2)** — slow or dropped reads are retried with back-off; an interrupted
   check keeps its listings for 30 minutes and resumes where it stopped.
@@ -836,7 +876,7 @@ to see the index with your own eyes:
   keeps the local folder connected.
 - **Per-server storage-path mapping (v0.8)** with validation, preview, longest-prefix
   selection, and explicit local/P5 evidence labels.
-- **Size verification** with exact/close/different verdicts; symlink detection.
+- **Size verification** with exact/matched/different verdicts; symlink detection.
 - **Per-file provenance** list (the delete proof) — incl. volume location, media type, index.
 - **P5 Volumes / Barcodes** pills, populated live; **persistent volume→barcode cache**.
 - **Proof report (CSV + TXT)** — written before any delete and on demand.
@@ -844,11 +884,11 @@ to see the index with your own eyes:
   Delete and Archive are the app's two main actions (4.3.2), each with its own
   confirmation sheet.
 - **Historical archived locations (v0.10)** — per-server fallback list of older storage
-  roots; a check with no hits automatically searches them in order and reports which
-  location actually held the archived files.
+  roots; a check that finds none, or only some, of the files searches them in order and
+  reports which location actually held the archived files.
 - **Check for updates (v0.9.1+)** — daily on launch (silent unless an update exists) and
-  via **app menu ▸ Check for Updates…**. The 0.10.1 bridge follows final API `0.x` and
-  future API `4.x` releases, including prereleases, while ignoring CLI `3.x`.
+  via **app menu ▸ Check for Updates…**. It follows API `4.x` releases, including
+  prereleases, and ignores CLI `3.x`.
 - **Deep verify** full list with on-disk highlight; honours *Search all archive indexes*
   with per-index counts and live progress (v0.9). Lives in the **Check Details** window
   (4.3.2) alongside size matches and full file provenance.
@@ -892,7 +932,11 @@ Please exercise these and report back (issues / what worked):
 - **v0.8 storage mapping** — use the focused
   **[Phase 1 checklist](API-BETA-V0.8-TESTER-NOTES.md)** to test review-before-check,
   manual paths, saved mappings, overlap handling, persistence, and report paths.
-- **Cross-check vs the shipping app** — run the **same folders** through both the v3.7
+- **Previews and metadata (4.7)** — with two disposable files on a plan that keeps the originals:
+  archive, check, fill missing, then check again and expect *Nothing needs adding*. See the
+  [suggested first test](API-PREVIEWS-METADATA.md#suggested-first-test).
+- **Preview size (4.8.0)** — make one preview at each size and compare them in P5.
+- **Cross-check vs the CLI app** — run the **same folders** through both the v3.7
   nsdchat app and this beta; archived vs not-archived counts should agree.
 - **Full delete chain on a throwaway folder** — check → proof report → delete → receipt;
   confirm the receipt is accurate and P5 still holds the files.
@@ -909,7 +953,7 @@ Please exercise these and report back (issues / what worked):
   correctly shows 0 (nothing on disk to compare) and points you to **Deep verify**. That's
   expected, not a bug.
 - **Non-default index** — if your files live in an index other than the server's
-  configured one, turn on **Settings ▸ Archive index search ▸ Search all archive indexes**,
+  configured one, choose *All indexes* in **Settings ▸ Archiving ▸ Search other archive indexes**,
   then re-check.
 - **Logs capture the archive** — after an archive (especially one that misbehaves),
   export the logs (**Tools ▸ Export Anonymized Logs for Support…**) and confirm the session log
