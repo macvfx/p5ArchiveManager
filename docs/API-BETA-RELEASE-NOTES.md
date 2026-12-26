@@ -1,5 +1,9 @@
 # P5 Archive Manager API — release history
 
+## 4.8.1 build 134 — ProRes previews, no black frames, clearer settings
+
+ProRes, DNxHD and other 4:2:2 or 4:4:4 video gets a preview again, and a black frame is not used when another has a picture. *Previews & Metadata* has its own Settings tab, and stopping for review says what is still to be sent. See [the full notes](API-V4.8.1-RELEASE-NOTES.md).
+
 ## 4.8.0 build 130 — preview size and a Help sidebar
 
 Choose 320, 640 or 1280 px for new previews; the default is now 640 instead of 1,024. Small videos are no longer enlarged, and saving the archive default also applies to *Fill missing previews + metadata*. Help is sorted into topics in a sidebar. See [the full notes](API-V4.8.0-RELEASE-NOTES.md).

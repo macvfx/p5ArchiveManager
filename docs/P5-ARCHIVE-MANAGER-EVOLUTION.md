@@ -3,7 +3,7 @@
 ## Methodology, architecture, security, and tool evolution
 
 **Scope:** public repository and source-history review through **P5 Archive Manager API
-4.8.0 (build 130), released 2026-12-25**.
+4.8.1 (build 134), released 2026-12-26**.
 
 P5 Archive Manager did not begin as a conventional application. It began as a focused
 operational question expressed as a shell procedure:
@@ -47,6 +47,7 @@ The most important evolution was therefore not visual. It was methodological:
 | 2026-11-27 to 2026-12-01 | **Large jobs, clearer differences and safer support, 4.6.3-4.6.13** | Large archives are sent in parts to stay under P5's request limit, and Delete waits for this app's running archive jobs. Logs can be exported with names replaced. The fallback search names where it found each file and never reports an unsearched file as not archived. The Archive sheet remembers the plan and client per server. Files whose size differs are grouped by reason, and Synology leftovers can be ignored. |
 | 2026-12-22 | **Previews and metadata, 4.7.0** | The app makes previews and reads metadata on the operator's Mac, after a new archive or for entries already in P5, without archiving again. It fills only what is missing, reports what each file still needs after a check, and can set up or reuse P5 metadata fields. Queues of up to 1,000 files can be paused and resumed. |
 | 2026-12-24 to 2026-12-25 | **Clearer app, chosen preview size, 4.7.1-4.8.0** | The main window says what the app is for, Help became a sidebar of topics, and the preview size can be set to 320, 640 or 1280 px. |
+| 2026-12-26 | **Better previews, 4.8.1** | ProRes and similar video gets a preview again, black frames are avoided, and previews and metadata have their own Settings tab. |
 
 ## Methodology changes
 

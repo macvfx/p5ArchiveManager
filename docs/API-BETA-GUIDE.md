@@ -1,6 +1,6 @@
 # P5 Archive Manager API · User Guide
 
-**v4.8.0 build 130 — beta.** Talks to the **Archiware P5 REST API v8**
+**v4.8.1 build 134 — beta.** Talks to the **Archiware P5 REST API v8**
 (no `nsdchat`). It is separately installed from P5 Archive Manager CLI 3.x and has
 different settings, workflow, and behaviour. The API app is the primary development
 focus; both applications can remain installed while it is evaluated.
@@ -11,9 +11,13 @@ focus; both applications can remain installed while it is evaluated.
 
 For the current preview/metadata workflow, use **[the workflow guide](API-PREVIEWS-METADATA.md)**. Historical storage-path validation remains documented in the [v0.8 Phase 1 tester notes](API-BETA-V0.8-TESTER-NOTES.md).
 
+## New in 4.8.1
+
+ProRes, DNxHD and other 4:2:2 or 4:4:4 video gets a preview again. If the chosen frame is black, the app tries others. **Settings ▸ Previews & Metadata** is a new tab for the preview tools, metadata fields and preview cache, which were under Archiving. If you pause to review results, the window now says that the files are archived but the previews and metadata are not sent yet, and offers **Review and send…**. [4.8.1 notes](API-V4.8.1-RELEASE-NOTES.md).
+
 ## New in 4.8.0
 
-**Settings ▸ Archiving ▸ Preview size** sets the long side of each generated preview: 320, 640 (default) or 1280 px. Previews were 1,024 px before. Small videos are no longer enlarged. **Help ▸ P5 Archive Manager Help** has a sidebar of topics, including What's New. [4.8.0 notes](API-V4.8.0-RELEASE-NOTES.md).
+**Preview size** (now in Settings ▸ Previews & Metadata) sets the long side of each generated preview: 320, 640 (default) or 1280 px. Previews were 1,024 px before. Small videos are no longer enlarged. **Help ▸ P5 Archive Manager Help** has a sidebar of topics, including What's New. [4.8.0 notes](API-V4.8.0-RELEASE-NOTES.md).
 
 ## New in 4.7.1
 
@@ -623,7 +627,7 @@ tools on this Mac.
 
 - **Which files.** Videos and still images get a preview. Audio and documents don't, and show *Not applicable*.
   Metadata is read from video, audio and image files.
-- **Once, before you start.** In **Settings ▸ Archiving**, set up ffmpeg and ffprobe (and ExifTool if you
+- **Once, before you start.** In **Settings ▸ Previews & Metadata**, set up ffmpeg and ffprobe (and ExifTool if you
   have it), a plan that keeps the originals, and the **Preview size**. Choose the P5 fields to fill under
   **Metadata fields and mappings**.
 - **New files.** Tick **Generate previews and add metadata after archiving** in the Archive sheet.
@@ -835,7 +839,7 @@ to see the index with your own eyes:
 ## 4. Feature list (working)
 
 - **Previews and metadata (4.7)** — after an archive, or for files already in P5: previews of videos and
-  still images, missing metadata filled in, existing values kept. Preview size of 320, 640 or 1280 px (4.8.0).
+  still images, missing metadata filled in, existing values kept. Preview size of 320, 640 or 1280 px (4.8.0). ProRes and other 4:2:2 or 4:4:4 video included, and black frames avoided (4.8.1).
 - **Preview and metadata status after a check (4.7)** — read-only; shows what each file still needs.
 - **Metadata field setup (4.7)** — CT-compatible, generic or existing P5 fields, reviewed before any is added.
 - **Help with a sidebar of topics (4.8.0)**, including What's New.
@@ -902,7 +906,7 @@ to see the index with your own eyes:
 - **Non-BMP filename detection (4.3.3)** — a file whose name contains an emoji or other
   character P5's REST connection can't address is flagged and excluded from an Archive
   submission, instead of failing the job or silently vanishing from one.
-- **Settings is a sidebar of tabs (4.3.2)** — Servers, Sources, Archiving, Receipts &
+- **Settings is a sidebar of tabs (4.3.2)** — Servers, Sources, Archiving, Previews & Metadata (4.8.1), Receipts &
   Mirror, General, Diagnostics & Logs, About — instead of one long scrolling form.
 - **Restore from project file (4.2)** — XML, FCPXML, FCPXMLD, DRT or a path list →
   each item's archive status and original location → one restore job, with versions,
@@ -936,6 +940,7 @@ Please exercise these and report back (issues / what worked):
   archive, check, fill missing, then check again and expect *Nothing needs adding*. See the
   [suggested first test](API-PREVIEWS-METADATA.md#suggested-first-test).
 - **Preview size (4.8.0)** — make one preview at each size and compare them in P5.
+- **Black frames (4.8.1)** — archive a video that starts with a few seconds of black. Its preview shows a picture.
 - **Cross-check vs the CLI app** — run the **same folders** through both the v3.7
   nsdchat app and this beta; archived vs not-archived counts should agree.
 - **Full delete chain on a throwaway folder** — check → proof report → delete → receipt;
