@@ -1,5 +1,9 @@
 # P5 Archive Manager API — release history
 
+## 4.8.2 build 136 — cancelled restores end (pre-release)
+
+A restore cancelled in the app or in P5 now ends, instead of going on for up to 8 hours. See [the full notes](API-V4.8.2-RELEASE-NOTES.md).
+
 ## 4.8.1 build 134 — ProRes previews, no black frames, clearer settings
 
 ProRes, DNxHD and other 4:2:2 or 4:4:4 video gets a preview again, and a black frame is not used when another has a picture. *Previews & Metadata* has its own Settings tab, and stopping for review says what is still to be sent. See [the full notes](API-V4.8.1-RELEASE-NOTES.md).
