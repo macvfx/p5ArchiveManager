@@ -1,5 +1,9 @@
 # P5 Archive Manager API — release history
 
+## 4.8.3 build 138 — safe checks against P5 8.0.7
+
+P5 8.0.7 lists `+` in a name as a space, so a file that was never archived could be marked safe to delete. The app now reads the real name. The proof report also shows how each file was matched. Includes the 4.8.2 fix. See [the full notes](API-V4.8.3-RELEASE-NOTES.md).
+
 ## 4.8.2 build 136 — cancelled restores end (pre-release)
 
 A restore cancelled in the app or in P5 now ends, instead of going on for up to 8 hours. See [the full notes](API-V4.8.2-RELEASE-NOTES.md).

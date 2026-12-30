@@ -1,6 +1,6 @@
 # P5 Archive Manager API · User Guide
 
-**v4.8.1 build 134 — beta.** Talks to the **Archiware P5 REST API v8**
+**v4.8.3 build 138 — beta.** Talks to the **Archiware P5 REST API v8**
 (no `nsdchat`). It is separately installed from P5 Archive Manager CLI 3.x and has
 different settings, workflow, and behaviour. The API app is the primary development
 focus; both applications can remain installed while it is evaluated.
@@ -10,6 +10,14 @@ focus; both applications can remain installed while it is evaluated.
 > disposable data and verify the receipts before trusting it with real projects.
 
 For the current preview/metadata workflow, use **[the workflow guide](API-PREVIEWS-METADATA.md)**. Historical storage-path validation remains documented in the [v0.8 Phase 1 tester notes](API-BETA-V0.8-TESTER-NOTES.md).
+
+## New in 4.8.3
+
+P5 8.0.7 lists `A+B.mov` as `A B.mov`. A different file really called `A B.mov`, never archived, could then be marked safe to delete. The app now reads the real name from P5, so checks against 8.0.7 are right again. **Don't use Delete against P5 8.0.7 with 4.8.2 or earlier.** The proof report also shows how each file was matched. [4.8.3 notes](API-V4.8.3-RELEASE-NOTES.md).
+
+## New in 4.8.2
+
+A cancelled restore ends as Cancelled, also when it is cancelled in P5. [4.8.2 notes](API-V4.8.2-RELEASE-NOTES.md).
 
 ## New in 4.8.1
 
@@ -291,6 +299,18 @@ was determined*, *File provenance*, *Size matches (P5 overhead)*, *Different siz
 and *Deep verify* — each of which opens in its own window, so a long list never holds up the others.
 The file lists are shown a page at a time (200 rows) with a name filter; the complete list is in the
 proof CSV.
+
+**Looking into a matching problem (4.8.3+).** The proof CSV's last four columns say how each file was matched:
+
+| Column | What it holds |
+|---|---|
+| Matched P5 Path | The archived file's path in P5. Empty when nothing matched |
+| P5 Listed Name | The name exactly as P5 listed it. P5 8.0.7 lists `A+B.mov` as `A B.mov` |
+| Name Read From | `path` is normal. `name` means that P5 sent no path. Empty for a file the search found |
+| Match Note | Why nothing matched, or that P5 lists the file under another name |
+
+The session log has the same as one `[MATCH]` line per file, while *Full verbose logging* is on (Settings ▸ Diagnostics). It has a line
+for every P5 folder that was tried, so a file can appear more than once.
 
 **Where each file was found, and why.** Check Details ▸ *How this was determined* opens with the
 answer — "1,737 of 1,737 files matched in P5, found at 2 locations" — then *Where files were
@@ -940,6 +960,8 @@ Please exercise these and report back (issues / what worked):
   archive, check, fill missing, then check again and expect *Nothing needs adding*. See the
   [suggested first test](API-PREVIEWS-METADATA.md#suggested-first-test).
 - **Preview size (4.8.0)** — make one preview at each size and compare them in P5.
+- **Names with `+` on P5 8.0.7 (4.8.3)** — archive `A+B.txt` with a plan that keeps originals, put a different `A B.txt` beside
+  it and check the folder. Only `A+B.txt` is archived.
 - **Black frames (4.8.1)** — archive a video that starts with a few seconds of black. Its preview shows a picture.
 - **Cross-check vs the CLI app** — run the **same folders** through both the v3.7
   nsdchat app and this beta; archived vs not-archived counts should agree.
