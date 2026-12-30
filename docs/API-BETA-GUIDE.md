@@ -487,8 +487,8 @@ the partial result.
   matched in real proof reports the difference was always between 178 and 710 bytes — never zero,
   and P5 was never smaller than the disk file. So an archived file is almost never byte-for-byte
   equal, and a small positive difference is expected, including **+245 B on a zero-byte file**.
-  Every row shows both sizes in exact bytes with the difference (`+447 B`), and the proof CSV's last
-  column is that difference. **Units:** the app shows sizes the way Finder does (1 MB = 1,000,000
+  Every row shows both sizes in exact bytes with the difference (`+447 B`), and the proof CSV has
+  that difference in its own column. **Units:** the app shows sizes the way Finder does (1 MB = 1,000,000
   bytes); P5's web page shows MiB (1 MiB = 1,048,576 bytes), so the same file reads smaller there
   (8,731,275 bytes is 8.7 MB in Finder and 8.33 MiB in P5). Comparisons always use exact bytes.
 
@@ -757,7 +757,9 @@ list is checked under the real file it stands for, with a badge on the row.
      that client, not on this Mac). Files keep their names; two selected files with the
      same name are refused rather than overwriting each other.
 7. One P5 restore job is submitted and watched to the end, with its phase, the tape or
-   drive it is waiting for, and the job report. **Cancel Job** asks P5 to stop it.
+   drive it is waiting for, and the job report. **Cancel Job** asks P5 to stop it: the window says *Cancelling*, then *Cancelled*
+   once P5 no longer lists the job, usually within seconds. *P5 no longer has this job* means it was
+   cancelled in P5 itself, or finished long ago. Files that had already arrived stay where they are.
 
 #### How each item is found
 
