@@ -3,7 +3,9 @@
 A cancelled restore now ends. Checking, archiving and deleting work as they did. Requires macOS 14.6 or later; universal
 Intel and Apple silicon app.
 
-This is a pre-release for testing. 4.8.1 (build 134) stays the latest release.
+This was a pre-release for testing. Its fix is included in [4.8.3](API-V4.8.3-RELEASE-NOTES.md).
+
+**Don't use Delete with this version against P5 8.0.7.** Update to 4.8.3 first.
 
 ## Fixed
 
