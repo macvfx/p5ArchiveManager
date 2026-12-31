@@ -1,6 +1,7 @@
-# P5 Archive Manager API · User Guide
+# P5 Archive Manager · User Guide
 
-**v4.8.3 build 138 — beta.** Talks to the **Archiware P5 REST API v8**
+**v4.10.0 build 141 — beta.** Called P5 Archive Manager API before 4.10.0; the app file in
+Applications still has that name. Talks to the **Archiware P5 REST API v8**
 (no `nsdchat`). It is separately installed from P5 Archive Manager CLI 3.x and has
 different settings, workflow, and behaviour. The API app is the primary development
 focus; both applications can remain installed while it is evaluated.
@@ -10,6 +11,10 @@ focus; both applications can remain installed while it is evaluated.
 > disposable data and verify the receipts before trusting it with real projects.
 
 For the current preview/metadata workflow, use **[the workflow guide](API-PREVIEWS-METADATA.md)**. Historical storage-path validation remains documented in the [v0.8 Phase 1 tester notes](API-BETA-V0.8-TESTER-NOTES.md).
+
+## New in 4.10.0
+
+Click a file in **Check Details ▸ File provenance** to see its preview, metadata, handle and tapes in P5. A sidebar button above the list, or ⇧⌘I, shows and hides that panel. The app now calls itself P5 Archive Manager, and the server menu, the connection and Settings are in the title bar. [4.10.0 notes](API-V4.10.0-RELEASE-NOTES.md).
 
 ## New in 4.8.3
 
@@ -58,7 +63,7 @@ delete is defensible.
 
 ## 2. First-time setup
 
-Servers are managed in **Settings** (the **⌘,** window, or the **⚙️ gear** at the top-right
+Servers are managed in **Settings** (the **⌘,** window, or the **⚙️ gear** in the title bar
 of the main window), so you can keep several P5
 servers and switch between them.
 
@@ -72,11 +77,11 @@ servers and switch between them.
 4. (Optional) Under **Sources ▸ Path mapping**, add the current local storage prefix and the path
    prefix recorded in this server's P5 index.
 
-Back on the main window, the compact **server picker** at the top selects which server
-the check runs against. Its connection row distinguishes **Connected** (green, with
-latency and last-test time), **Authentication failed** (orange), **Server unreachable**
-(red), and **Not tested** (gray). Use **Retest** after changing networks or server
-settings. Re-open Settings any time to edit or add servers.
+Back on the main window, the **server menu** in the title bar selects which server
+the check runs against. The connection and the archive index are under the app's name. The menu
+also shows `user@host` and when the connection was last tested, and has **Retest Connection** for
+after changing networks or server settings. A missing password or a failed connection is explained
+at the top of the window. Re-open Settings any time to edit or add servers.
 
 #### Import a server list (4.5)
 
@@ -197,7 +202,7 @@ General**). The **About** window (App menu) shows the version.
 ## 3. The main workflow
 
 ### Check a folder
-- Confirm the selected server shows **Connected**. Before checking, the app requires a
+- Confirm the title bar says **Connected**. Before checking, the app requires a
   successful connection result no more than 60 seconds old and automatically retests a
   stale result. A failed preflight stops without classifying files as not archived.
 - **Drag the folder onto the drop area** → it auto-scans by default (this is the fast
@@ -281,7 +286,7 @@ faster when you already expect to need it.
 **"Could not connect" but the server is fine.** The message now includes the reason macOS gave. If it
 says *no route to host* and a browser can reach the server, macOS is probably blocking the app's
 access to the local network: choose *Open Local Network Settings* (or open System Settings ▸ Privacy &
-Security ▸ Local Network), switch P5 Archive Manager API off and on, and reopen the app. *Connection
+Security ▸ Local Network), switch P5 Archive Manager off and on (it may still be listed as P5 Archive Manager API), and reopen the app. *Connection
 refused* instead means nothing is listening at that address and port.
 
 **Archived from a different storage.** If a folder dropped from one storage was archived from
@@ -299,6 +304,13 @@ was determined*, *File provenance*, *Size matches (P5 overhead)*, *Different siz
 and *Deep verify* — each of which opens in its own window, so a long list never holds up the others.
 The file lists are shown a page at a time (200 rows) with a name filter; the complete list is in the
 proof CSV.
+
+**Preview and metadata of a file (4.10.0+).** In *File provenance*, click a file. A panel beside the list shows its
+preview, handle, copies, tapes and filled metadata fields from P5. The sidebar button above the
+list, or ⇧⌘I, shows or hides the panel. Right-click a file ▸ **Copy Details** copies its path, sizes, dates and
+tape. P5 is asked only about that file, with read-only
+requests. No preview is normal for audio, documents and files archived without one, and video previews are not played.
+The panel is for recognising a file: it never makes one count as archived or safe to delete.
 
 **Looking into a matching problem (4.8.3+).** The proof CSV's last four columns say how each file was matched:
 
@@ -961,6 +973,8 @@ Please exercise these and report back (issues / what worked):
 - **Previews and metadata (4.7)** — with two disposable files on a plan that keeps the originals:
   archive, check, fill missing, then check again and expect *Nothing needs adding*. See the
   [suggested first test](API-PREVIEWS-METADATA.md#suggested-first-test).
+- **Preview and metadata of a file (4.10.0)** — in File provenance, click a video, an audio file and a file that is not archived.
+  Each says what P5 has.
 - **Preview size (4.8.0)** — make one preview at each size and compare them in P5.
 - **Names with `+` on P5 8.0.7 (4.8.3)** — archive `A+B.txt` with a plan that keeps originals, put a different `A B.txt` beside
   it and check the folder. Only `A+B.txt` is archived.
