@@ -1,5 +1,9 @@
 # P5 Archive Manager API — release history
 
+## 4.10.0 build 141 — see what a file is before you act
+
+Click a file in File provenance to see its preview, metadata, handle and tapes in P5. The app now calls itself P5 Archive Manager, and the server menu and connection are in the title bar. Includes 4.9.0, which was not published separately. See [the full notes](API-V4.10.0-RELEASE-NOTES.md).
+
 ## 4.8.3 build 138 — safe checks against P5 8.0.7
 
 P5 8.0.7 lists `+` in a name as a space, so a file that was never archived could be marked safe to delete. The app now reads the real name. The proof report also shows how each file was matched. Includes the 4.8.2 fix. See [the full notes](API-V4.8.3-RELEASE-NOTES.md).
