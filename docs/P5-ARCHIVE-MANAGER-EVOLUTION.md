@@ -3,7 +3,7 @@
 ## Methodology, architecture, security, and tool evolution
 
 **Scope:** public repository and source-history review through **P5 Archive Manager API
-4.10.0 (build 141), released 2026-12-31**.
+4.10.2 (build 145), released 2026-12-31**.
 
 P5 Archive Manager did not begin as a conventional application. It began as a focused
 operational question expressed as a shell procedure:
@@ -50,6 +50,7 @@ The most important evolution was therefore not visual. It was methodological:
 | 2026-12-26 | **Better previews, 4.8.1** | ProRes and similar video gets a preview again, black frames are avoided, and previews and metadata have their own Settings tab. |
 | 2026-12-28 to 2026-12-30 | **Cancelled restores, and safe checks on P5 8.0.7, 4.8.2-4.8.3** | A cancelled restore ends as Cancelled. P5 8.0.7 lists `+` in a name as a space, so names are now read from the entry's path, and the proof report shows how each file was matched. |
 | 2026-12-31 | **A shorter name, and previews in File provenance, 4.10.0** | The app calls itself P5 Archive Manager, with the server and connection in the title bar. Clicking a file in File provenance shows its preview, metadata and handle from P5. |
+| 2026-12-31 | **Previews and metadata fields work again, 4.10.2** | Field names are used exactly as P5 sends them, which ends the HTTP 404 in previews and metadata. Filling goes on by itself on network storage, and a saved queue can be cancelled. |
 
 ## Methodology changes
 
