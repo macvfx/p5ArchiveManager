@@ -1,5 +1,9 @@
 # P5 Archive Manager API — release history
 
+## 4.10.2 build 145 — previews and metadata fields work again
+
+Previews and metadata work again on servers where the check, *Fill missing previews + metadata* or the field setup ended with "P5 returned HTTP 404". The app had got some field names wrong. Filling goes on by itself on network storage, and **Cancel queue…** gives up a saved queue. See [the full notes](API-V4.10.2-RELEASE-NOTES.md).
+
 ## 4.10.0 build 141 — see what a file is before you act
 
 Click a file in File provenance to see its preview, metadata, handle and tapes in P5. The app now calls itself P5 Archive Manager, and the server menu and connection are in the title bar. Includes 4.9.0, which was not published separately. See [the full notes](API-V4.10.0-RELEASE-NOTES.md).

@@ -1,6 +1,6 @@
 # P5 Archive Manager · User Guide
 
-**v4.10.0 build 141 — beta.** Called P5 Archive Manager API before 4.10.0; the app file in
+**v4.10.2 build 145 — beta.** Called P5 Archive Manager API before 4.10.0; the app file in
 Applications still has that name. Talks to the **Archiware P5 REST API v8**
 (no `nsdchat`). It is separately installed from P5 Archive Manager CLI 3.x and has
 different settings, workflow, and behaviour. The API app is the primary development
@@ -11,6 +11,10 @@ focus; both applications can remain installed while it is evaluated.
 > disposable data and verify the receipts before trusting it with real projects.
 
 For the current preview/metadata workflow, use **[the workflow guide](API-PREVIEWS-METADATA.md)**. Historical storage-path validation remains documented in the [v0.8 Phase 1 tester notes](API-BETA-V0.8-TESTER-NOTES.md).
+
+## New in 4.10.2
+
+Previews and metadata work again on servers where the check, *Fill missing previews + metadata* or the field setup ended with "P5 returned HTTP 404". The app had got some field names wrong. Filling goes on by itself on network storage, and **Cancel queue…** gives up a saved queue. [4.10.2 notes](API-V4.10.2-RELEASE-NOTES.md).
 
 ## New in 4.10.0
 
@@ -671,6 +675,10 @@ tools on this Mac.
   review and choose to replace them there. Your original files are not changed.
 - **Large folders.** Up to 1,000 files go in one queue, 25 at a time. Pause it, and reopen it from
   **Tools ▸ Archive previews + metadata**.
+- **Giving up a queue (4.10.2+).** **Cancel queue…** is in the queue window and in the same Tools window. P5 is not
+  contacted, and what it already has stays. The originals are no longer held, so check in P5 any file the app calls
+  *sent but not confirmed* before you delete its original.
+- **Partly saved (4.10.2+)** means P5 took some of an update and refused the rest. **What P5 answered** shows why.
 
 Each file must be readable on this Mac at its original location, and P5 must be able to read the folder it is
 in. The full steps, limits and a first test are in **[Previews, metadata and field
@@ -973,6 +981,8 @@ Please exercise these and report back (issues / what worked):
 - **Previews and metadata (4.7)** — with two disposable files on a plan that keeps the originals:
   archive, check, fill missing, then check again and expect *Nothing needs adding*. See the
   [suggested first test](API-PREVIEWS-METADATA.md#suggested-first-test).
+- **Previews and metadata without HTTP 404 (4.10.2)** — check a folder, then open **Preview and metadata status…**. No field
+  should be listed as skipped.
 - **Preview and metadata of a file (4.10.0)** — in File provenance, click a video, an audio file and a file that is not archived.
   Each says what P5 has.
 - **Preview size (4.8.0)** — make one preview at each size and compare them in P5.

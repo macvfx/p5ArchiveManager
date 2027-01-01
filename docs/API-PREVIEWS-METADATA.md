@@ -31,7 +31,7 @@ Wait for green Completed and inspect aggregate outcomes/receipts. Close and refr
 
 ## Batches and temporary storage
 
-Enrichment queues accept 1–1,000 matching files and process 25-file children; fresh archive requests also stay below 800 KB. Pause after a batch and reopen/resume from Tools › Archive previews + metadata. Uncertain delivery requires read-only verification, never a blind resend. Ordinary checks are not capped at 1,000 by this feature.
+Enrichment queues accept 1–1,000 matching files and process 25-file children; fresh archive requests also stay below 800 KB. Pause after a batch and reopen/resume from Tools › Archive previews + metadata. Uncertain delivery requires read-only verification, never a blind resend; since 4.10.2 *Resume queue* does that by itself. **Cancel queue…** (4.10.2+) gives up an unfinished queue without contacting P5, and the originals are no longer held. Ordinary checks are not capped at 1,000 by this feature.
 
 JPEGs stage in unique hidden folders beside the originals. This Mac must be able to write there; P5 must be able to import the exact staged path. REST sends the path, not the JPEG bytes. Confirmed consumed staging is removed. Settings storage usage/cleanup reclaims only completed preview caches, retaining compact receipts and unfinished/uncertain recovery data. Schema receipts are retained too.
 
@@ -45,4 +45,4 @@ Text receipts, MHL/CSV/log artifacts and aliases are not video. Evidence classif
 
 Use two disposable online originals on a plan that keeps sources. Archive without enrichment, re-check, fill missing, then verify the same entry handles/archive times plus the new preview/metadata in P5 Archive Search. Re-check again: expect Nothing needs adding and no new archive job or update. Separately test field creation on a disposable index; the existing CT fields can be tested by reuse/Save mappings only without schema mutation.
 
-See the [4.10.0](API-V4.10.0-RELEASE-NOTES.md), [4.8.3](API-V4.8.3-RELEASE-NOTES.md), [4.8.1](API-V4.8.1-RELEASE-NOTES.md), [4.8.0](API-V4.8.0-RELEASE-NOTES.md), [4.7.1](API-V4.7.1-RELEASE-NOTES.md) and [4.7.0](API-V4.7.0-RELEASE-NOTES.md) release notes and [the complete API guide](API-BETA-GUIDE.md). This app remains beta. Verify sources, P5 results and receipts before any destructive action.
+See the [4.10.2](API-V4.10.2-RELEASE-NOTES.md), [4.10.0](API-V4.10.0-RELEASE-NOTES.md), [4.8.3](API-V4.8.3-RELEASE-NOTES.md), [4.8.1](API-V4.8.1-RELEASE-NOTES.md), [4.8.0](API-V4.8.0-RELEASE-NOTES.md), [4.7.1](API-V4.7.1-RELEASE-NOTES.md) and [4.7.0](API-V4.7.0-RELEASE-NOTES.md) release notes and [the complete API guide](API-BETA-GUIDE.md). This app remains beta. Verify sources, P5 results and receipts before any destructive action.
